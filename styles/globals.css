@@ -1,0 +1,27 @@
+:root {
+  --bg: #0f1115;
+  --panel: #151923;
+  --text: #e6e9f2;
+  --muted: #9aa3b2;
+  --accent: #3b82f6;
+  --accent-soft: #1d4ed8;
+  --danger: #ef4444;
+  --border: #242a38;
+  --chip: #1e2635;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+button {
+  font: inherit;
+}
