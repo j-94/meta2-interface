@@ -12,6 +12,8 @@
     "test:telemetry": "vitest run lib/ui-telemetry.test.ts"
   },
   "dependencies": {
+    "@next/swc-darwin-arm64": "^15.5.3",
+    "js-yaml": "^4.1.0",
     "next": "14.2.4",
     "react": "18.3.1",
     "react-dom": "18.3.1"

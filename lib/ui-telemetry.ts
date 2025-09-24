@@ -1,3 +1,4 @@
+import { uiEvent } from "./ui";
 import type { FlowId } from "./urlux";
 
 type UiEventName =
@@ -11,18 +12,14 @@ type UiEventName =
 export type UiEvent = {
   name: UiEventName;
   flow?: FlowId;
+  flow_id?: FlowId;
   data?: Record<string, unknown>;
   ts?: number;
 };
 
 export async function logUiEvent(event: UiEvent): Promise<Response> {
-  const body = JSON.stringify({ ...event, ts: event.ts ?? Date.now() });
+  const flowId = event.flow_id ?? event.flow;
+  const data = event.data ?? {};
 
-  return fetch("/api/trace", {
-    method: "POST",
-    headers: {
-      "content-type": "application/json"
-    },
-    body
-  });
+  return uiEvent(event.name, data, flowId, event.ts);
 }
